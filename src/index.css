@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --parchment: #f3ead4;
+  --parchment-border-dim: rgba(140, 116, 88, 0.45);
+  --parchment-ink: #3d2e1e;
+  --parchment-accent-dim: rgba(107, 79, 54, 0.35);
+  --parchment-gold-dim: rgba(201, 166, 107, 0.45);
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--parchment);
+  color: var(--parchment-ink);
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.canvas-touch-none {
+  touch-action: none;
+}
+
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+.pl-safe {
+  padding-left: max(0.5rem, env(safe-area-inset-left));
+}
+.pr-safe {
+  padding-right: max(0.5rem, env(safe-area-inset-right));
+}
+
+.amoled-panel {
+  background-color: rgba(243, 234, 212, 0.92);
+  border: 1px solid var(--parchment-border-dim);
+  box-shadow: 0 0 18px rgba(107, 79, 54, 0.08);
+}
+
+.amoled-panel-amber {
+  background-color: rgba(243, 234, 212, 0.92);
+  border: 1px solid var(--parchment-gold-dim);
+  box-shadow: 0 0 18px rgba(201, 166, 107, 0.1);
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(107, 79, 54, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 22px rgba(107, 79, 54, 0.85);
+  }
+}
+
+.animate-phosphor-pulse {
+  animation: pulseGlow 1.5s ease-in-out infinite;
+}
